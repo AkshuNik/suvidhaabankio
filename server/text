@@ -1,0 +1,41 @@
+Project Structure
+
+server/
+│
+├── controllers/
+│   └── authController.js
+│   └── AEPS/
+│       ├── aepsCallbackController.js       ← Handles provider callbacks (e.g. status update)
+│       ├── aepsTransactionController.js    ← Routes: balance, withdraw, enquiry
+│       ├── aepsTransactionService.js       ← Core logic: DB, wallet, logs
+│       ├── agentsController.js             ← Create/update agents
+│       ├── bankController.js               ← Bank sync/list
+│
+├── middleware/
+│   └── authMiddleware.js                   ← JWT token + IP validation
+│
+├── models/
+│   ├── aepsLogModel.js                     ← Logs each AEPS request/response
+│   ├── userModel.js                        ← User schema + wallet balance
+│
+├── routes/
+│   ├── aepsRoutes.js                       ← All AEPS API endpoints grouped
+│   └── authRoutes.js                       ← Login / Register / Token routes
+│
+├── utils/
+│   └── sendEmail.js                        ← For alerts (optional, not AEPS-critical)
+│
+├── .env                                    ← Secret keys, DB config, etc.
+├── app.js                                  ← Entry file, sets up Express, middlewares, routes
+├── db.js                                   ← DB connection (PostgreSQL)
+├── index.js                                ← Starts the server
+├── package.json                            ← Project dependencies & scripts
+
+
+
+
+
+
+
+SELECT `ID`, `OWNER`, `OWNER_ID`, `USER_ID`, `F_NAME`, `L_NAME`, `USER_TYPE`, `DOB`, `ADDRESS`, `PINCODE`, `MOBILE`, `RESPONSE`, `TIMESTAMP` FROM `dmt_user`
+
